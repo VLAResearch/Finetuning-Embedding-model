@@ -44,6 +44,11 @@
 - Mục tiêu: Học biểu diễn tốt hơn cho QA pairs.
 - Loss function: `MultipleNegativesRankingLoss` cho Information Retrieval / Semantic Search.
 
+## Tổng kết
+- Quá trình fine-tuning ban đầu thất bại chủ yếu do **thiếu hiểu biết sâu về dữ liệu** và **chiến lược huấn luyện chưa phù hợp**.  
+- Việc chuyển sang **LoRA + 4-bit quantization** đã giúp **tối ưu tài nguyên GPU**, **rút ngắn thời gian huấn luyện**, và **cải thiện rõ rệt độ chính xác (91%–99.7%)**.  
+- Kinh nghiệm rút ra: Cần **phân tích dữ liệu kỹ lưỡng**, **xây dựng quy trình thử nghiệm rõ ràng**, và **theo dõi loss/eval trong từng giai đoạn** để đạt kết quả ổn định và tránh lãng phí tài nguyên.  
+- Trong giai đoạn tiếp theo, có thể mở rộng hướng nghiên cứu sang **domain adaptation** hoặc **multi-dataset fine-tuning** nhằm tăng khả năng tổng quát hóa của mô hình embedding.
 
 
 ## Cách chạy file train, test
@@ -57,10 +62,4 @@ Cách chạy file test:
 1. MODEL_PATH = "./results/best_model"
 2. EVAL_DATA_PATH = "./LLM_datasets/pubmed_test.parquet"
 3. python test.py
-
-## Tổng kết
-- Quá trình fine-tuning ban đầu thất bại chủ yếu do **thiếu hiểu biết sâu về dữ liệu** và **chiến lược huấn luyện chưa phù hợp**.  
-- Việc chuyển sang **LoRA + 4-bit quantization** đã giúp **tối ưu tài nguyên GPU**, **rút ngắn thời gian huấn luyện**, và **cải thiện rõ rệt độ chính xác (91%–99.7%)**.  
-- Kinh nghiệm rút ra: Cần **phân tích dữ liệu kỹ lưỡng**, **xây dựng quy trình thử nghiệm rõ ràng**, và **theo dõi loss/eval trong từng giai đoạn** để đạt kết quả ổn định và tránh lãng phí tài nguyên.  
-- Trong giai đoạn tiếp theo, có thể mở rộng hướng nghiên cứu sang **domain adaptation** hoặc **multi-dataset fine-tuning** nhằm tăng khả năng tổng quát hóa của mô hình embedding.
 
