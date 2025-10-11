@@ -50,13 +50,8 @@ def setup_environment():
     return sim_threshold, embed_model_name, qdrant_host, qdrant_collection, qdrant_api_key, gemini_api_key
 
 
-def load_embedding_model(model_name: str) -> SentenceTransformer:
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Loading Embedding Model: {model_name} on {device}")
-    return SentenceTransformer(model_name).to(device=device)
-
-def get_embedding_vector_size(model: SentenceTransformer) -> int:
-    return model.get_sentence_embedding_dimension()
+# Note: load_embedding_model and get_embedding_vector_size are now in embedding.py
+# This file kept for other utilities
 # --- Tạo & load dữ liệu (Không thay đổi) ---
 def create_initial_data(file_path: str):
     """Tạo dữ liệu mẫu nếu file không tồn tại."""

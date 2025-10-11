@@ -1,6 +1,9 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from typing import List
 from langchain_core.documents import Document
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+from tqdm import tqdm
 #split chunk
 def split_documents_for_dermatology(documents: List[Document], chunk_overlap: int = 250) -> List[Document]:
     text_splitter = RecursiveCharacterTextSplitter(

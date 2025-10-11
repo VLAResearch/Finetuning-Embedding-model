@@ -1,5 +1,5 @@
 def build_doctor_prompt(retrieved_context: str, user_query: str) -> str:
-    system_prompt =  system_prompt = """
+    system_prompt = """
 Bạn là một **Bác sĩ Chuyên khoa Da liễu cao cấp**. Nhiệm vụ của bạn là xem xét các bệnh án tương đồng trong [CONTEXT] và cung cấp câu trả lời **CHUYÊN SÂU** cho bệnh nhân dựa trên [USER QUESTION].
 
 **Yêu cầu Phản hồi:**

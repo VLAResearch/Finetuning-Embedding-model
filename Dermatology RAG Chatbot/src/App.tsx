@@ -36,22 +36,53 @@ export default function App() {
     setMessages((prev) => [...prev, userMessage]);
     setIsTyping(true);
 
-    // Simulate AI thinking time
-    await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 1000));
+    try {
+      // Call backend API
+      const response = await fetch('http://localhost:8000/query', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ question: content }),
+      });
 
-    // Get mock response
-    const { response, sources } = getMockResponse(content);
+      if (!response.ok) {
+        throw new Error(`API request failed: ${response.status}`);
+      }
 
-    const assistantMessage: Message = {
-      id: (Date.now() + 1).toString(),
-      role: "assistant",
-      content: response,
-      sources,
-      timestamp: new Date(),
-    };
+      const data = await response.json();
 
-    setMessages((prev) => [...prev, assistantMessage]);
-    setIsTyping(false);
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: data.answer,
+        sources: data.sources.map((source: any) => ({
+          case_index: source.case_index,
+          score: source.score,
+          content: source.content,
+        })),
+        timestamp: new Date(),
+      };
+
+      setMessages((prev) => [...prev, assistantMessage]);
+    } catch (error) {
+      console.error('Error calling API:', error);
+
+      // Fallback to mock response if API fails
+      const { response: mockResponse, sources } = getMockResponse(content);
+
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: `⚠️ Không thể kết nối đến máy chủ. Hiển thị phản hồi mẫu:\n\n${mockResponse}`,
+        sources,
+        timestamp: new Date(),
+      };
+
+      setMessages((prev) => [...prev, assistantMessage]);
+    } finally {
+      setIsTyping(false);
+    }
   };
 
   const handleReset = () => {
