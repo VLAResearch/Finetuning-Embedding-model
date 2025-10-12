@@ -2,30 +2,27 @@ import { useState, useRef, useEffect } from "react";
 import { ChatMessage, Message } from "./components/ChatMessage";
 import { QuickPrompts } from "./components/QuickPrompts";
 import { ChatInput } from "./components/ChatInput";
-import { ScrollArea } from "./components/ui/scroll-area";
-import { Button } from "./components/ui/button";
 import { Sparkles, RotateCcw } from "lucide-react";
-import { getMockResponse } from "./utils/mockResponses";
 
 export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when new messages arrive
+  // Auto scroll logic: chỉ scroll nếu user đang gần cuối
   useEffect(() => {
-    if (scrollAreaRef.current) {
-      const scrollContainer = scrollAreaRef.current.querySelector(
-        "[data-radix-scroll-area-viewport]"
-      );
-      if (scrollContainer) {
+    if (scrollRef.current) {
+      const scrollContainer = scrollRef.current;
+      const isAtBottom =
+        scrollContainer.scrollHeight - scrollContainer.scrollTop - scrollContainer.clientHeight < 50;
+
+      if (isAtBottom) {
         scrollContainer.scrollTop = scrollContainer.scrollHeight;
       }
     }
   }, [messages, isTyping]);
 
   const handleSendMessage = async (content: string) => {
-    // Add user message
     const userMessage: Message = {
       id: Date.now().toString(),
       role: "user",
@@ -37,18 +34,13 @@ export default function App() {
     setIsTyping(true);
 
     try {
-      // Call backend API
-      const response = await fetch('http://localhost:8000/query', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch("http://localhost:8000/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: content }),
       });
 
-      if (!response.ok) {
-        throw new Error(`API request failed: ${response.status}`);
-      }
+      if (!response.ok) throw new Error(`API lỗi: ${response.status}`);
 
       const data = await response.json();
 
@@ -56,26 +48,15 @@ export default function App() {
         id: (Date.now() + 1).toString(),
         role: "assistant",
         content: data.answer,
-        sources: data.sources.map((source: any) => ({
-          case_index: source.case_index,
-          score: source.score,
-          content: source.content,
-        })),
         timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
-      console.error('Error calling API:', error);
-
-      // Fallback to mock response if API fails
-      const { response: mockResponse, sources } = getMockResponse(content);
-
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: `⚠️ Không thể kết nối đến máy chủ. Hiển thị phản hồi mẫu:\n\n${mockResponse}`,
-        sources,
+        content: `⚠️ Lỗi kết nối đến server. Vui lòng thử lại sau.`,
         timestamp: new Date(),
       };
 
@@ -90,7 +71,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-background">
+    <div className="flex flex-col h-screen bg-background max-w-4xl mx-auto">
       {/* Header */}
       <div className="border-b border-border bg-card px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -104,28 +85,28 @@ export default function App() {
         </div>
 
         {messages.length > 0 && (
-          <Button
-            variant="outline"
-            size="sm"
+          <button
             onClick={handleReset}
-            className="gap-2"
+            className="flex items-center gap-2 border px-2 py-1 rounded"
           >
-            <RotateCcw className="size-4" />
-            Đặt lại
-          </Button>
+            <RotateCcw className="size-4" /> Đặt lại
+          </button>
         )}
       </div>
 
-      {/* Chat Area */}
-      <ScrollArea ref={scrollAreaRef} className="flex-1">
+      {/* Chat area scroll */}
+      <div
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto px-4 py-3"
+        style={{ paddingBottom: 0 }} // Keep frame in place
+      >
         {messages.length === 0 ? (
           <QuickPrompts onPromptClick={handleSendMessage} />
         ) : (
-          <div className="divide-y divide-border">
-            {messages.map((message) => (
-              <ChatMessage key={message.id} message={message} />
+          <>
+            {messages.map((msg) => (
+              <ChatMessage key={msg.id} message={msg} />
             ))}
-
             {isTyping && (
               <div className="flex gap-4 px-4 py-6 bg-muted/30">
                 <div className="flex-shrink-0">
@@ -140,12 +121,19 @@ export default function App() {
                 </div>
               </div>
             )}
-          </div>
+          </>
         )}
-      </ScrollArea>
+      </div>
 
-      {/* Input Area */}
-      <ChatInput onSendMessage={handleSendMessage} disabled={isTyping} />
+      {/* Input area fixed */}
+      <div
+        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 bg-background border-t border-border px-4 py-3 z-50 max-w-4xl w-full"
+      >
+        <ChatInput onSendMessage={handleSendMessage} disabled={isTyping} />
+      </div>
+
+      {/* Spacer */}
+      <div style={{ height: 80 }} />
     </div>
   );
 }

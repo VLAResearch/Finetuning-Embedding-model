@@ -1,13 +1,24 @@
-import google.generativeai as genai
-import os
+from typing import List
+from qdrant_client import QdrantClient
+from pydantic import BaseModel
 
-def generate_gemini_response(prompt: str) -> str:
-    print("\n--- CALLING Gemini LLM ---")
-    try:
-        GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', "REPLACED_GEMINI_KEY")
-        genai.configure(api_key=GEMINI_API_KEY)
-        model = genai.GenerativeModel(model_name="models/gemini-2.5-flash")
-        response = model.generate_content(prompt)
-        return response.text
-    except Exception as e:
-        return f"Lỗi khi gọi Gemini: {e}"
+class QdrantManager:
+    def __init__(self, host: str, collection_name: str, api_key: str):
+        self.client = QdrantClient(url=host, api_key=api_key)
+        self.collection_name = collection_name
+        print(f"✅ Qdrant connected to collection: {collection_name}")
+
+    def retrieve_documents(self, query_vector: List[float], k: int = 4):
+        return self.client.search(
+            collection_name=self.collection_name,
+            query_vector=query_vector,
+            limit=k,
+            with_payload=True
+        )
+
+# Pydantic request/response models
+class QueryRequest(BaseModel):
+    question: str
+
+class QueryResponse(BaseModel):
+    answer: str

@@ -26,7 +26,7 @@ Required environment variables:
 - `QDRANT_CLOUD_HOST`: Qdrant cloud host URL
 - `QDRANT_CLOUD_COLLECTION`: Qdrant collection name
 - `QDRANT_CLOUD_API_KEY`: Qdrant API key
-- `MODEL_NAME_EMBED`: Embedding model name (default: sentence-transformers/all-MiniLM-L6-v2)
+- `MODEL_NAME_EMBED`: Embedding model name (default: Gemma300M)
 
 ### 2. Install Dependencies
 
@@ -43,8 +43,9 @@ pip install -r requirements.txt
 
 **Important:** The system uses `google/embeddinggemma-300M` which requires:
 1. Access to the gated repository at https://huggingface.co/google/embeddinggemma-300M
-2. A Hugging Face token set in the `HF_TOKEN` environment variable
-3. The special transformers build that's included in requirements.txt
+2. !pip install -U sentence-transformers git+https://github.com/huggingface/transformers@v4.56.0-Embedding-Gemma-preview
+3. A Hugging Face token set in the `HF_TOKEN` environment variable, login Hugging face
+4. The special transformers build that's included in requirements.txt
 
 ### 3. Data Processing (Run Locally When Adding New Data)
 
@@ -64,25 +65,19 @@ This script will:
 ### 4. Start the Backend API
 
 ```bash
-cd src/Rag_skin
-python api.py
+cd Dermatology RAG Chatbot
+start-backend.bat
 ```
 
 The API will start on `http://localhost:8000`
 
-### 5. Start the Full Application (Frontend + Backend)
-
 ```bash
-npm run dev:full
+npm run dev
 ```
 
 This will start both:
 - **Backend API** on `http://localhost:8000`
 - **Frontend** on `http://localhost:5173`
-
-**Alternative:** Run them separately if needed:
-- Backend only: `start-backend.bat` (activates conda and runs API)
-- Frontend only: `npm run dev`
 
 ## Usage
 
@@ -107,7 +102,7 @@ Dermatology RAG Chatbot/
 │   │   ├── api.py              # FastAPI server
 │   │   ├── data_processing.py  # Data processing script
 │   │   └── core/
-│   │       ├── chunking.py     # Document chunking logic
+│   │    
 │   │       ├── db.py          # Qdrant database manager
 │   │       ├── embedding.py   # Embedding utilities
 │   │       ├── main.py        # Test script
@@ -132,18 +127,7 @@ Dermatology RAG Chatbot/
   - Generates embeddings using gated models
   - Uploads vectors to Qdrant database
 
-### 🌐 Continuous Web Service
-- **Purpose**: Handle real-time user queries
-- **Runs**: Continuously as web service
-- **API**: FastAPI server on port 8000
-- **What it does**:
-  - Receives dermatology questions
-  - Retrieves relevant context from Qdrant
-  - Generates responses using Gemini LLM
-  - Returns answers with source citations
-
 ## Notes
-
 - **Data processing** runs locally one-time when adding new data
 - **Web service** runs continuously for real-time queries
 - The system uses mock responses as fallback if the backend is unavailable

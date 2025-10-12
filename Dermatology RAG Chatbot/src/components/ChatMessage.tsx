@@ -1,12 +1,11 @@
 import { Avatar, AvatarFallback } from "./ui/avatar";
-import { Bot, User } from "lucide-react";
-import { motion } from "motion/react";
+import { User, HeartPulse } from "lucide-react";
+import { motion } from "framer-motion";
 
 export interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
-  sources?: string[];
   timestamp: Date;
 }
 
@@ -22,38 +21,40 @@ export function ChatMessage({ message }: ChatMessageProps) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className={`flex gap-4 px-4 py-6 ${
-        isAssistant ? "bg-muted/30" : "bg-background"
-      }`}
+      style={{ width: "100%" }}
+      className={`flex gap-4 px-4 py-6 ${isAssistant ? "justify-start" : "justify-end"}`}
     >
-      <div className="flex-shrink-0">
-        <Avatar className={isAssistant ? "bg-primary" : "bg-accent"}>
-          <AvatarFallback>
-            {isAssistant ? (
-              <Bot className="size-5 text-primary-foreground" />
-            ) : (
-              <User className="size-5 text-foreground" />
-            )}
-          </AvatarFallback>
-        </Avatar>
-      </div>
-
-      <div className="flex-1 space-y-2 max-w-3xl">
-        <div className="text-foreground whitespace-pre-wrap">
-          {message.content}
-        </div>
-
-        {message.sources && message.sources.length > 0 && (
-          <div className="mt-3 pt-3 border-t border-border">
-            <p className="text-muted-foreground mb-1">📚 Nguồn tham khảo:</p>
-            <ul className="text-muted-foreground space-y-1">
-              {message.sources.map((source, index) => (
-                <li key={index}>• {source}</li>
-              ))}
-            </ul>
+      {isAssistant ? (
+        <>
+          <div style={{ flexShrink: 0 }}>
+            <Avatar className="bg-primary">
+              <AvatarFallback>
+                <HeartPulse className="size-5 text-primary-foreground" fill="currentColor" />
+              </AvatarFallback>
+            </Avatar>
           </div>
-        )}
-      </div>
+          <div className="flex-1" style={{ textAlign: "left" }}>
+            <div style={{ display: "inline-block", backgroundColor: "#FEF3C7", color: "#92400E", padding: "12px", borderRadius: "8px" }} className="whitespace-pre-wrap">
+              {message.content}
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex-1" style={{ textAlign: "right" }}>
+            <div style={{ display: "inline-block", backgroundColor: "#DBEAFE", color: "#1E40AF", padding: "12px", borderRadius: "8px" }} className="whitespace-pre-wrap">
+              {message.content}
+            </div>
+          </div>
+          <div style={{ flexShrink: 0 }}>
+            <Avatar className="bg-accent">
+              <AvatarFallback>
+                <User className="size-5 text-foreground" fill="currentColor" />
+              </AvatarFallback>
+            </Avatar>
+          </div>
+        </>
+      )}
     </motion.div>
   );
 }
