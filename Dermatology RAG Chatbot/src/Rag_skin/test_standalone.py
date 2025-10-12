@@ -8,11 +8,11 @@ from google.genai.errors import APIError
 
 # --- HẰNG SỐ CẤU HÌNH ---
 # Phải đảm bảo các giá trị này KHỚP VỚI LẦN INDEXING TRƯỚC
-QDRANT_CLOUD_HOST = "https://9364dd39-ba93-40b7-ad79-78350ad72ejhrsjja9c6.us-east4-0.gcp.cloud.qdrant.io"
+QDRANT_CLOUD_HOST = "https://9364dd39-ba93-40b7-ad79-78hihi350ad72ejhrsjja9c6.us-east4-0.gcp.cloud.qdrant.io"
 QDRANT_CLOUD_COLLECTION = "rag_skin"
-QDRANT_CLOUD_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2strjksrjstjsrNlc3MiOiJtIn0.2n_Xd3atq_DPUA44O1UF9HfINOEUY9VD5s4qSKS7CNI"
+QDRANT_CLOUD_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.huhu.2n_Xd3atq_DPUA44O1UF9HfINOEUY9VD5s4qSKS7CNI"
 EMBED_MODEL_NAME = "google/embeddinggemma-300M"
-GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', "AIzaSyApV3sCP2a1Xsrtjserjtserjjr7ffM1NY3FwCh9exRM1T7jo")
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', "hehe")
 
 # --- CÁC HÀM HỖ TRỢ CẦN THIẾT ---
 def load_embedding_model(model_name: str) -> SentenceTransformer:
