@@ -97,22 +97,44 @@ This will start both:
 
 ```
 Dermatology RAG Chatbot/
-├── src/
-│   ├── Rag_skin/
-│   │   ├── api.py              # FastAPI server
-│   │   ├── data_processing.py  # Data processing script
-│   │   └── core/
-│   │    
-│   │       ├── db.py          # Qdrant database manager
-│   │       ├── embedding.py   # Embedding utilities
-│   │       ├── main.py        # Test script
-│   │       ├── models.py      # Gemini integration
-│   │       ├── prompt.py      # Prompt templates
-│   │       └── utils.py       # Utilities
-│   └── components/            # React components
 ├── .env.example               # Environment template
+├── index.html                 # Main HTML file
+├── package-lock.json          # NPM lock file
+├── package.json               # Node dependencies
+├── README.md                  # Project documentation
 ├── requirements.txt           # Python dependencies
-└── package.json              # Node dependencies
+├── run-backend.js             # Backend runner script
+├── start-backend.bat          # Windows batch script to start backend
+├── vite.config.ts             # Vite configuration
+├── data/
+│   └── kie_text_200_input.json # Input data for processing
+├── public/
+│   └── favicon.ico            # Favicon
+└── src/
+    ├── App.tsx                # Main React app
+    ├── index.css              # Global styles
+    ├── main.tsx               # React entry point
+    ├── components/            # React components
+    │   ├── ChatInput.tsx
+    │   ├── ChatMessage.tsx
+    │   ├── QuickPrompts.tsx
+    │   ├── figma/
+    │   │   └── ImageWithFallback.tsx
+    │   └── ui/                 # UI components library
+    ├── guidelines/
+    │   └── Guidelines.md
+    ├── Rag_skin/              # Backend Python code
+    │   ├── api.py              # FastAPI server
+    │   ├── data_processing.py  # Data processing script
+    │   ├── test_query.py
+    │   ├── test_standalone.py
+    │   └── core/
+    │       ├── __init__.py
+    │       ├── models.py       # Gemini integration
+    │       ├── prompt.py       # Prompt templates
+    │       └── utils.py        # Utilities
+    └── styles/
+        └── globals.css
 ```
 
 ## Key Features
